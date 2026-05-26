@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chand Raat - For My Wifey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Great+Vibes&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #0a0a1a 0%, #1a0a2e 30%, #2d1b4e 60%, #0f0f23 100%);
+            font-family: 'Noto Nastaliq Urdu', 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Stars Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Moon */
+        .moon {
+            position: fixed;
+            top: 5%;
+            right: 8%;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at 30% 30%, #fffef0, #f5e6c8, #d4a574);
+            border-radius: 50%;
+            box-shadow: 0 0 60px rgba(255, 250, 205, 0.4), 0 0 120px rgba(255, 250, 205, 0.15);
+            z-index: 1;
+            animation: moonGlow 4s ease-in-out infinite alternate;
+        }
+
+        .moon::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 25%;
+            width: 15px;
+            height: 15px;
+            background: rgba(180, 160, 120, 0.3);
+            border-radius: 50%;
+        }
+
+        .moon::after {
+            content: '';
+            position: absolute;
+            top: 45%;
+            left: 55%;
+            width: 10px;
+            height: 10px;
+            background: rgba(180, 160, 120, 0.2);
+            border-radius: 50%;
+        }
+
+        @keyframes moonGlow {
+            0% { box-shadow: 0 0 60px rgba(255, 250, 205, 0.4), 0 0 120px rgba(255, 250, 205, 0.15); }
+            100% { box-shadow: 0 0 80px rgba(255, 250, 205, 0.6), 0 0 160px rgba(255, 250, 205, 0.25); }
+        }
+
+        /* Lanterns */
+        .lantern {
+            position: fixed;
+            width: 40px;
+            height: 55px;
+            z-index: 1;
+            animation: sway 3s ease-in-out infinite alternate;
+        }
+
+        .lantern-body {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #ff6b35, #f7931e, #ff6b35);
+            border-radius: 50% 50% 45% 45%;
+            position: relative;
+            box-shadow: 0 0 30px rgba(255, 107, 53, 0.5), inset 0 -5px 10px rgba(0,0,0,0.2);
+        }
+
+        .lantern-top {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 10px;
+            background: #c45c00;
+            border-radius: 3px;
+        }
+
+        .lantern-bottom {
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25px;
+            height: 8px;
+            background: #c45c00;
+            border-radius: 0 0 50% 50%;
+        }
+
+        .lantern-string {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 30px;
+            background: rgba(255,255,255,0.3);
+        }
+
+        @keyframes sway {
+            0% { transform: rotate(-3deg); }
+            100% { transform: rotate(3deg); }
+        }
+
+        .lantern:nth-child(1) { top: 15%; left: 5%; animation-delay: 0s; }
+        .lantern:nth-child(2) { top: 25%; right: 15%; animation-delay: 0.5s; }
+        .lantern:nth-child(3) { top: 60%; left: 3%; animation-delay: 1s; }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        /* Message Card */
+        .message-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px 30px;
+            margin-bottom: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #f5e6c8, #d4a574, #f5e6c8, #d4a574);
+            border-radius: 26px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .heart-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+        }
+
+        .message-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 42px;
+            color: #f5e6c8;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 20px rgba(245, 230, 200, 0.3);
+        }
+
+        .message-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .message-text em {
+            color: #f5e6c8;
+            font-style: italic;
+        }
+
+        .eid-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f5e6c8, #d4a574);
+            color: #1a0a2e;
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 14px;
+            margin-top: 20px;
+            letter-spacing: 1px;
+        }
+
+        /* Audio Player */
+        .audio-section {
+            margin-bottom: 40px;
+        }
+
+        .audio-player {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .audio-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 32px;
+            color: #f5e6c8;
+            margin-bottom: 15px;
+        }
+
+        .custom-player {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid #f5e6c8;
+            background: rgba(245, 230, 200, 0.1);
+            color: #f5e6c8;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .play-btn:hover {
+            background: rgba(245, 230, 200, 0.2);
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(245, 230, 200, 0.3);
+        }
+
+        .progress-container {
+            flex: 1;
+            min-width: 200px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #f5e6c8, #d4a574);
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.1s linear;
+            position: relative;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 12px;
+            height: 12px;
+            background: #f5e6c8;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(245, 230, 200, 0.5);
+        }
+
+        .time-display {
+            font-family: 'Playfair Display', serif;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            min-width: 80px;
+        }
+
+        /* Lyrics Section */
+        .lyrics-container {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 40px 30px;
+            min-height: 400px;
+            position: relative;
+        }
+
+        .lyrics-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 28px;
+            color: #f5e6c8;
+            margin-bottom: 30px;
+            opacity: 0.7;
+        }
+
+        .lyrics {
+            font-size: 22px;
+            line-height: 2.2;
+            color: rgba(255, 255, 255, 0.35);
+            transition: all 0.4s ease;
+            direction: rtl;
+        }
+
+        .lyric-line {
+            display: block;
+            padding: 8px 15px;
+            margin: 5px 0;
+            border-radius: 12px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: default;
+        }
+
+        .lyric-line.active {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 26px;
+            font-weight: 700;
+            background: rgba(245, 230, 200, 0.05);
+            transform: scale(1.02);
+        }
+
+        .lyric-line.past {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .lyric-line .word {
+            display: inline-block;
+            transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
+            padding: 0 3px;
+        }
+
+        /* Highlight keeps the word glowing smoothly */
+        .lyric-line.active .word.highlight {
+            color: #f5e6c8;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.6), 0 0 30px rgba(245, 230, 200, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Floating particles */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.6;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 50px;
+            padding: 20px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 24px;
+            color: rgba(245, 230, 200, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .message-title { font-size: 32px; }
+            .message-text { font-size: 16px; }
+            .lyrics { font-size: 18px; }
+            .lyric-line.active { font-size: 22px; }
+            .moon { width: 80px; height: 80px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <div class="moon"></div>
+
+    <div class="lantern" style="top: 15%; left: 5%;">
+        <div class="lantern-string"></div>
+        <div class="lantern-body">
+            <div class="lantern-top"></div>
+            <div class="lantern-bottom"></div>
+        </div>
+    </div>
+    <div class="lantern" style="top: 25%; right: 15%;">
+        <div class="lantern-string"></div>
+        <div class="lantern-body">
+            <div class="lantern-top"></div>
+            <div class="lantern-bottom"></div>
+        </div>
+    </div>
+    <div class="lantern" style="top: 60%; left: 3%;">
+        <div class="lantern-string"></div>
+        <div class="lantern-body">
+            <div class="lantern-top"></div>
+            <div class="lantern-bottom"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="message-card">
+            <div class="heart-icon">❤️</div>
+            <h1 class="message-title">For My Wifey, Muqaddas</h1>
+            <p class="message-text">
+                This is our <em>2nd Eid</em> together, but our <em>1st as a couple</em> — and I couldn't be more grateful to have you by my side. Every moment with you feels like a blessing, and tonight, under this beautiful Chand Raat sky, I just want you to know how much you mean to me. You are my moon, my light, and my forever. <em>Eid Mubarak, my love.</em>
+            </p>
+            <div class="eid-badge">✨ CHAND RAAT 2026 ✨</div>
+        </div>
+
+        <div class="audio-section">
+            <div class="audio-player">
+                <div class="audio-title">🌙 Chand Raat</div>
+                <div class="custom-player">
+                    <button class="play-btn" id="playBtn">▶</button>
+                    <div class="progress-container" id="progressContainer">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <span class="time-display" id="timeDisplay">0:00 / 0:46</span>
+                </div>
+                <audio id="audio" src="videoplayback.m4a" preload="metadata"></audio>
+            </div>
+        </div>
+
+        <div class="lyrics-container">
+            <div class="lyrics-title">~ Lyrics ~</div>
+            <div class="lyrics" id="lyrics"></div>
+        </div>
+
+        <div class="footer">Forever Yours</div>
+    </div>
+
+    <script>
+        // Create stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 3 + 1 + 'px';
+            star.style.height = star.style.width;
+            star.style.setProperty('--duration', Math.random() * 3 + 2 + 's');
+            star.style.animationDelay = Math.random() * 5 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Create floating particles
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const shapes = ['✨', '⭐', '🌙', '💫'];
+            particle.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.fontSize = Math.random() * 15 + 10 + 'px';
+            particle.style.animationDuration = Math.random() * 10 + 10 + 's';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(particle);
+            setTimeout(() => particle.remove(), 20000);
+        }
+        setInterval(createParticle, 2000);
+
+        // MATHEMATICALLY RECALCULATED TIMINGS FOR 46 SECONDS
+        // Feel free to tweak the 'start' and 'end' decimal numbers below to match perfectly
+        const lyricsData = [
+            { line: "شام سماں ایک اونچی", words: ["شام", "سماں", "ایک", "اونچی"], start: 0.5, end: 2.8 },
+            { line: "سیہریوں والے گھر کے", words: ["سیہریوں", "والے", "گھر", "کے"], start: 2.8, end: 4.5 },
+            { line: "آنگن میں", words: ["آنگن", "میں"], start: 4.5, end: 6.0 },
+            { line: "چاند کو اتارا دیکھا", words: ["چاند", "کو", "اتارا", "دیکھا"], start: 6.0, end: 8.0 },
+            { line: "ہم نے، چاند بھی", words: ["ہم", "نے،", "چاند", "بھی"], start: 8.0, end: 10.0 },
+            { line: "کیسا؟ پورا چاند", words: ["کیسا؟", "پورا", "چاند"], start: 10.0, end: 12.0 },
+            { line: "انشا جی ان چاہنے والی،", words: ["انشا", "جی", "ان", "چاہنے", "والی،"], start: 12.0, end: 14.5 },
+            { line: "دیکھنے والی آنکھوں نے", words: ["دیکھنے", "والی", "آنکھوں", "نے"], start: 14.5, end: 16.5 },
+            { line: "ملکوں ملکوں، شہروں", words: ["ملکوں", "ملکوں،", "شہروں"], start: 16.5, end: 18.5 },
+            { line: "شہروں، کیسا کیسا", words: ["شہروں،", "کیسا", "کیسا"], start: 18.5, end: 20.5 },
+            { line: "دیکھا چاند", words: ["دیکھا", "چاند"], start: 20.5, end: 22.0 },
+            { line: "ہر ایک چاند کی اپنی دھج", words: ["ہر", "ایک", "چاند", "کی", "اپنی", "دھج"], start: 22.0, end: 24.5 },
+            { line: "تھی، ہر ایک چاند کا اپنا", words: ["تھی،", "ہر", "ایک", "چاند", "کا", "اپنا"], start: 24.5, end: 27.0 },
+            { line: "روپ", words: ["روپ"], start: 27.0, end: 28.5 },
+            { line: "لیکن ایسا روشن روشن،", words: ["لیکن", "ایسا", "روشن", "روشن،"], start: 28.5, end: 31.0 },
+            { line: "ہنستا باتیں کرتا", words: ["ہنستا", "باتیں", "کرتا"], start: 31.0, end: 33.0 },
+            { line: "چاند؟", words: ["چاند؟"], start: 33.0, end: 34.5 },
+            { line: "درد کی ٹیس تو اٹھتی", words: ["درد", "کی", "ٹیس", "تو", "اٹھتی"], start: 34.5, end: 36.5 },
+            { line: "تھی، پر اتنی بھی، بھرپور", words: ["تھی،", "پر", "اتنی", "بھی،", "بھرپور"], start: 36.5, end: 39.0 },
+            { line: "کبھی؟", words: ["کبھی؟"], start: 39.0, end: 40.0 },
+            { line: "آج سے پہلے کب اترا", words: ["آج", "سے", "پہلے", "کب", "اترا"], start: 40.0, end: 42.0 },
+            { line: "تھا دل میں اتنا گہرا", words: ["تھا", "دل", "میں", "اتنا", "گہرا"], start: 42.0, end: 44.0 },
+            { line: "چاند!", words: ["چاند!"], start: 44.0, end: 46.0 }
+        ];
+
+        // Build lyrics HTML
+        const lyricsEl = document.getElementById('lyrics');
+        lyricsData.forEach((lineData, lineIndex) => {
+            const lineEl = document.createElement('span');
+            lineEl.className = 'lyric-line';
+            lineEl.dataset.index = lineIndex;
+            lineData.words.forEach((word, wordIndex) => {
+                const wordEl = document.createElement('span');
+                wordEl.className = 'word';
+                wordEl.dataset.wordIndex = wordIndex;
+                wordEl.textContent = word + ' ';
+                lineEl.appendChild(wordEl);
+            });
+            lyricsEl.appendChild(lineEl);
+            lyricsEl.appendChild(document.createTextNode(' '));
+        });
+
+        // Audio player logic
+        const audio = document.getElementById('audio');
+        const playBtn = document.getElementById('playBtn');
+        const progressBar = document.getElementById('progressBar');
+        const progressContainer = document.getElementById('progressContainer');
+        const timeDisplay = document.getElementById('timeDisplay');
+        const lineEls = document.querySelectorAll('.lyric-line');
+
+        let isPlaying = false;
+
+        playBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                audio.pause();
+                playBtn.textContent = '▶';
+                isPlaying = false;
+            } else {
+                audio.play();
+                playBtn.textContent = '❚❚';
+                isPlaying = true;
+            }
+        });
+
+        audio.addEventListener('ended', () => {
+            playBtn.textContent = '▶';
+            isPlaying = false;
+            progressBar.style.width = '0%';
+        });
+
+        audio.addEventListener('timeupdate', () => {
+            const current = audio.currentTime;
+            const duration = audio.duration || 46; 
+            const progress = (current / duration) * 100;
+            progressBar.style.width = progress + '%';
+
+            const mins = Math.floor(current / 60);
+            const secs = Math.floor(current % 60);
+            const durMins = Math.floor(duration / 60);
+            const durSecs = Math.floor(duration % 60) || 0;
+            timeDisplay.textContent = `${mins}:${secs.toString().padStart(2,'0')} / ${durMins}:${durSecs.toString().padStart(2,'0')}`;
+
+            // Update lyrics highlighting
+            lyricsData.forEach((lineData, lineIndex) => {
+                const lineEl = lineEls[lineIndex];
+                const wordEls = lineEl.querySelectorAll('.word');
+
+                if (current >= lineData.start && current < lineData.end) {
+                    lineEl.classList.add('active');
+                    lineEl.classList.remove('past');
+
+                    // Karaoke-style continuous highlighting based on calculated 46s spacing
+                    const lineDuration = lineData.end - lineData.start;
+                    const lineProgress = current - lineData.start;
+                    const wordCount = lineData.words.length;
+                    const wordDuration = lineDuration / wordCount;
+
+                    wordEls.forEach((wordEl, wi) => {
+                        const wordStart = wi * wordDuration;
+                        if (lineProgress >= wordStart) {
+                            wordEl.classList.add('highlight');
+                        } else {
+                            wordEl.classList.remove('highlight');
+                        }
+                    });
+
+                    // Smooth Auto-scroll logic
+                    lineEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else if (current >= lineData.end) {
+                    lineEl.classList.remove('active');
+                    lineEl.classList.add('past');
+                    wordEls.forEach(w => w.classList.remove('highlight')); 
+                } else {
+                    lineEl.classList.remove('active', 'past');
+                    wordEls.forEach(w => w.classList.remove('highlight'));
+                }
+            });
+        });
+
+        progressContainer.addEventListener('click', (e) => {
+            const rect = progressContainer.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const width = rect.width;
+            const duration = audio.duration || 46;
+            audio.currentTime = (clickX / width) * duration;
+        });
+
+        audio.addEventListener('loadedmetadata', () => {
+             const duration = audio.duration;
+             const durMins = Math.floor(duration / 60);
+             const durSecs = Math.floor(duration % 60);
+             timeDisplay.textContent = `0:00 / ${durMins}:${durSecs.toString().padStart(2,'0')}`;
+        });
+
+        window.addEventListener('load', () => {
+            for (let i = 0; i < 5; i++) createParticle();
+        });
+    </script>
+</body>
+</html>
+
